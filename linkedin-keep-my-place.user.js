@@ -1,10 +1,12 @@
 // ==UserScript==
 // @name         LinkedIn Jobs - Keep My Place
 // @namespace    https://github.com/kushariforyou
-// @version      1.1.1
+// @version      1.1.2
 // @description  Opens the full job description automatically, and keeps it open and your place saved when you switch tabs and come back.
 // @match        https://www.linkedin.com/*
 // @run-at       document-start
+// @updateURL    https://raw.githubusercontent.com/kushariforyou/linkedin-keep-my-place/main/linkedin-keep-my-place.user.js
+// @downloadURL  https://raw.githubusercontent.com/kushariforyou/linkedin-keep-my-place/main/linkedin-keep-my-place.user.js
 // @grant        none
 // ==/UserScript==
 
