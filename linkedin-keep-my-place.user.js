@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         LinkedIn Jobs - Keep My Place
 // @namespace    https://github.com/kushariforyou
-// @version      1.1.2
+// @version      1.1.3
 // @description  Opens the full job description automatically, and keeps it open and your place saved when you switch tabs and come back.
 // @match        https://www.linkedin.com/*
 // @run-at       document-start
@@ -55,6 +55,13 @@
   const boxes = () => [...document.querySelectorAll(BOX)];
   const boxId = (box) => box.textContent.trim().slice(0, 80);
 
+  // LinkedIn focuses the text after opening it, which scrolls the page to it.
+  // Ignoring that focus call opens the text without moving the page.
+  function openBox(box) {
+    box.focus = () => {};
+    box.querySelector(MORE).click();
+  }
+
   function save() {
     clearInterval(timer);
     const el = scroller();
@@ -86,7 +93,7 @@
       if (Date.now() > stopAt || document.hidden || jobKey() !== state.job) return stop();
       const closed = boxes().filter((b) => state.open.has(boxId(b)) && b.querySelector(MORE));
       if (!closed.length) return;
-      closed.forEach((b) => b.querySelector(MORE).click());
+      closed.forEach(openBox);
       if (!userMoved) {
         requestAnimationFrame(() => requestAnimationFrame(() => {
           const el = scroller();
@@ -104,9 +111,8 @@
     const job = jobKey();
     if (job === expandedJob) return;
     const box = document.querySelector(BOX);
-    const more = box && box.querySelector(MORE);
-    if (!more) return;
-    more.click();
+    if (!box || !box.querySelector(MORE)) return;
+    openBox(box);
     // Only count it as done once the button is gone, since a click made before
     // LinkedIn finishes loading does nothing. Otherwise the next tick retries.
     setTimeout(() => {
