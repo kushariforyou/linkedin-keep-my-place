@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         LinkedIn Jobs - Keep My Place
 // @namespace    https://github.com/kushariforyou
-// @version      1.1.0
+// @version      1.1.1
 // @description  Opens the full job description automatically, and keeps it open and your place saved when you switch tabs and come back.
 // @match        https://www.linkedin.com/*
 // @run-at       document-start
@@ -24,6 +24,11 @@
 
   const BOX = '[data-testid="expandable-text-box"]';
   const MORE = '[data-testid="expandable-text-button"]';
+
+  // LinkedIn focuses the text when it opens, which draws a blue outline around it.
+  const noOutline = new CSSStyleSheet();
+  noOutline.replaceSync(`${BOX}:focus { outline: none !important; }`);
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, noOutline];
 
   let saved = null;
   let timer = null;
